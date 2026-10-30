@@ -3,7 +3,8 @@ using System.Text;
 
 
 namespace XulambsFoods {    
-    public class Pizza {
+    public class Pizza : IItemPedido
+    {
 
         /// <summary>
         /// Lembre-se:

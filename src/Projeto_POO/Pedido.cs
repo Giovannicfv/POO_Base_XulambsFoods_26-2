@@ -5,11 +5,11 @@ namespace XulambsFoods {
         private static int s_ultimoPedido=0;
         private int _idPedido;
         private DateOnly _data;
-        protected LinkedList<Pizza> _pizzas;
+        protected LinkedList<IItemPedido> _itens;
         private bool _aberto;
 
         public Pedido() {
-            _pizzas = new LinkedList<Pizza>();
+            _itens = new LinkedList<IItemPedido>();
             _aberto = true;
             _data =  DateOnly.FromDateTime(DateTime.Now);
             s_ultimoPedido++;
@@ -21,13 +21,14 @@ namespace XulambsFoods {
                 throw new PedidoFechadoException();
         } //virtual: autorização para ser sobrescrito.
 
-        public int Adicionar(Pizza pizza) {
-            if (pizza == null)
-                throw new ArgumentNullException("Pizza não foi criada");
-            
+        public int Adicionar(IItemPedido item)
+        {
+            if (item == null)
+                throw new ArgumentNullException("Item não foi criado");
+
             PodeAdicionar();
-            _pizzas.AddLast(pizza);
-            return _pizzas.Count;
+            _itens.AddLast(item);
+            return _itens.Count;
         }
 
         public void FecharPedido() {
@@ -35,11 +36,13 @@ namespace XulambsFoods {
         }
 
         public abstract double PrecoAPagar();
-        
-        protected double ValorItens(){
+
+        protected double ValorItens()
+        {
             double preco = 0d;
-            foreach (Pizza pizza in _pizzas) {
-                preco += pizza.CalcularValorFinal();
+            foreach (IItemPedido item in _itens)
+            {
+                preco += item.CalcularValorFinal();
             }
             return preco;
         }
@@ -52,9 +55,9 @@ namespace XulambsFoods {
                 estado = "aberto";
             relat.AppendLine($"Pedido {estado}.");
             int i = 0;
-            foreach (Pizza pizza in _pizzas)
+            foreach (IItemPedido item in _itens)
             {
-                relat.AppendLine($"{++i:D2} {pizza.ToString()}");
+                relat.AppendLine($"{++i:D2} {item.ToString()}");
             }
             return relat.ToString();
         }

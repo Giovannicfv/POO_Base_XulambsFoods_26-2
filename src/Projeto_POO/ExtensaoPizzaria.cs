@@ -34,5 +34,54 @@ namespace XulambsFoods {
                 _ => 0
             };
         }
+        public static double Valor(this EBebida bebida)
+        {
+            return bebida switch
+            {
+                EBebida.AguaDaCasa => 0,
+                EBebida.AguaComGas => 4,
+                EBebida.ChaComGas => 6,
+                EBebida.Suco => 9,
+                EBebida.Cerveja => 15,
+                EBebida.TacaDeVinho => 18,
+                _ => 0
+            };
+        }
+
+        public static string Nome(this EBebida bebida)
+        {
+            return bebida switch
+            {
+                EBebida.AguaDaCasa => "Água da casa",
+                EBebida.AguaComGas => "Água com gás",
+                EBebida.ChaComGas => "Chá com gás",
+                EBebida.Suco => "Suco",
+                EBebida.Cerveja => "Cerveja",
+                EBebida.TacaDeVinho => "Taça de vinho",
+                _ => "Bebida"
+            };
+        }
+
+        public static double Valor(this ESobremesa sobremesa)
+        {
+            return sobremesa switch
+            {
+                ESobremesa.BrigadeiroNaColher => 8,
+                ESobremesa.PudimDeLeiteCondensado => 10,
+                ESobremesa.DoceDeLeiteNoPires => 9,
+                _ => 0
+            };
+        }
+
+        public static string Nome(this ESobremesa sobremesa)
+        {
+            return sobremesa switch
+            {
+                ESobremesa.BrigadeiroNaColher => "Brigadeiro na colher",
+                ESobremesa.PudimDeLeiteCondensado => "Pudim de leite condensado",
+                ESobremesa.DoceDeLeiteNoPires => "Doce de leite no pires",
+                _ => "Sobremesa"
+            };
+        }
     }
 }
